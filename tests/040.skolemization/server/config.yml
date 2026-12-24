@@ -8,5 +8,5 @@ rest:
 logging:
   level:
     root: WARN
-    be.vlaanderen.OpenLDES.ldes.server.Application: INFO
+    org.openldes.ldes.server.Application: INFO
     org.springframework.batch.core.step.AbstractStep: WARN
