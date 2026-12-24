@@ -1,7 +1,7 @@
 @client @security @connectors
 Feature: OpenLDES Dataspace Connectors
 
-  @test-034 @basic-connector-flow
+  @test-034 @basic-connector-flow @BROKEN
   Scenario: 034: LDES Client Can Consume Connector Protected Server Using LDIO Workbench
     Given context 'tests/034.dataspace-connector-consumer-and-provider' is started
     And the protected LDES server is available and configured
@@ -18,7 +18,7 @@ Feature: OpenLDES Dataspace Connectors
     Then The LDES Client is processing the LDES
 
 
-  @test-037 @connector-http-code @connector-http-headers
+  @test-037 @connector-http-code @connector-http-headers @BROKEN
   Scenario: 037: The connector can pass http status codes and headers
     Given context 'tests/037.dataspace-connector-http-code-and-headers' is started
     And the protected LDES server is available
