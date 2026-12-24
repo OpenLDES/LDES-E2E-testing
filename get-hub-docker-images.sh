@@ -11,7 +11,6 @@ docker pull $LDES_SERVER:$LDES_SERVER_TAG
 # historical deliverables (for upgrade tests)
 docker pull docker.io/openldes/ldi-workbench-nifi:latest
 docker pull docker.io/openldes/ldi-orchestrator:3.0.0
-docker pull docker.io/openldes/ldes-server:4.0.0
 
 # support
 docker pull ghcr.io/openldes/ldes-server-simulator:latest

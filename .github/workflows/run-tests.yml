@@ -23,8 +23,6 @@ jobs:
           #          - "@test-019 and @consumption and @compression"
           #          - "@test-019 and @consumption and @caching"
           - "@test-020"
-          # - Disabled for since mongock upgrade is no longer relevant. Liquibase approach needs to be discussed
-          # - "@test-021"
           - "@test-024"
           - "@test-026"
           - "@test-031"
