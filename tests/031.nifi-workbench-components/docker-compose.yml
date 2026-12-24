@@ -8,7 +8,7 @@ services:
 
   test-message-generator:
     container_name: nifi-components_test-message-generator
-    image: ghcr.io/informatievlaanderen/test-message-generator:${TEST_MESSAGE_GENERATOR_TAG:-latest}
+    image: ghcr.io/openldes/test-message-generator:${TEST_MESSAGE_GENERATOR_TAG:-latest}
     environment:
       - TARGETURL=http://nifi-workbench:9005/observations
       - SILENT=false
@@ -25,7 +25,7 @@ services:
 
   nifi-workbench:
     container_name: nifi-components_nifi-workbench
-    image: apache/nifi:${NIFI_TAG:-2.0.0-M4}
+    image: apache/nifi:${NIFI_TAG:-2.13.0}
     environment:
       - SINGLE_USER_CREDENTIALS_USERNAME=${NIFI_USER}
       - SINGLE_USER_CREDENTIALS_PASSWORD=${NIFI_PWD}
@@ -51,7 +51,7 @@ services:
 
   ldes-server:
     container_name: nifi-components_ldes-server
-    image: ghcr.io/informatievlaanderen/ldes-server:${LDES_SERVER_TAG:-latest}
+    image: ghcr.io/openldes/ldesserver:${LDES_SERVER_TAG:-latest}
     environment:
       - SPRING_TASK_SCHEDULING_POOL_SIZE=5
       - LDESSERVER_FRAGMENTATIONCRON=${LDES_SERVER_FRAGMENTATION_CRON:-*/5 * * * * *}
@@ -82,7 +82,7 @@ services:
 
   ldes-postgres:
     container_name: nifi-components_ldes-postgres
-    image: postgres:14-alpine
+    image: postgres:19-alpine
     ports:
       - 5432:5432
     environment:
@@ -109,14 +109,18 @@ services:
       - PGRST_DB_ANON_ROLE=${POSTGRES_USER}
       - PGRST_OPENAPI_SERVER_PROXY_URI=http://localhost:9018
     depends_on:
-      - ldes-postgres
+      ldes-postgres:
+        condition: service_healthy
+      # the schema cache is loaded at startup, so wait until the server has created the database tables
+      ldes-server:
+        condition: service_healthy
     networks:
       - ldes
 
 
   test-message-sink:
     container_name: nifi-components_test-message-sink
-    image: ghcr.io/informatievlaanderen/test-message-sink:${TEST_MESSAGE_SINK_TAG:-latest}
+    image: ghcr.io/openldes/test-message-sink:${TEST_MESSAGE_SINK_TAG:-latest}
     environment:
       - SILENT=false
       - MEMORY=false
@@ -153,12 +157,11 @@ services:
 
   ldes-graphdb:
     container_name: nifi-components_graphdb
-    image: vsds/graphdb-free:${GRAPHDB_TAG:-10.6.2}
+    image: openldes/graphdb-free:${GRAPHDB_TAG:-10.8.4}
     build:
       dockerfile_inline: |
-        FROM khaller/graphdb-free:${GRAPHDB_TAG:-10.6.2}
-        RUN apt update && apt upgrade -y
-        RUN apt install -y curl
+        FROM khaller/graphdb-free:${GRAPHDB_TAG:-10.8.4}
+        RUN dnf upgrade -y && dnf install -y curl && dnf clean all
     volumes:
       - ./graphdb/config.ttl:/repository.init/observations/config.ttl:ro
     ports:

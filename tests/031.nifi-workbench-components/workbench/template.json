@@ -30,9 +30,9 @@
               "x": 248.0,
               "y": 40.0
             },
-            "type": "be.vlaanderen.informatievlaanderen.ldes.ldi.processors.LdesClientProcessor",
+            "type": "org.openldes.ldi.processors.LdesClientProcessor",
             "bundle": {
-              "group": "be.vlaanderen.informatievlaanderen.ldes.ldi.nifi",
+              "group": "org.openldes.ldi.nifi",
               "artifact": "ldes-client-processor",
               "version": "${LDI_PROCESSORS_VERSION}"
             },
@@ -651,9 +651,9 @@
               "x": 128.0,
               "y": 464.0
             },
-            "type": "be.vlaanderen.informatievlaanderen.ldes.ldi.processors.SparqlConstructProcessor",
+            "type": "org.openldes.ldi.processors.SparqlConstructProcessor",
             "bundle": {
-              "group": "be.vlaanderen.informatievlaanderen.ldes.ldi.nifi",
+              "group": "org.openldes.ldi.nifi",
               "artifact": "sparql-interactions-processor",
               "version": "${LDI_PROCESSORS_VERSION}"
             },
@@ -962,9 +962,9 @@
               "x": 920.0,
               "y": 952.0
             },
-            "type": "be.vlaanderen.informatievlaanderen.ldes.ldi.processors.RDF4JRepositorySinkProcessor",
+            "type": "org.openldes.ldi.processors.RDF4JRepositorySinkProcessor",
             "bundle": {
-              "group": "be.vlaanderen.informatievlaanderen.ldes.ldi.nifi",
+              "group": "org.openldes.ldi.nifi",
               "artifact": "rdf4j-repository-sink-processor",
               "version": "${LDI_PROCESSORS_VERSION}"
             },
@@ -1044,9 +1044,9 @@
               "x": 920.0,
               "y": 688.0
             },
-            "type": "be.vlaanderen.informatievlaanderen.ldes.ldi.processors.VersionMaterialiseProcessor",
+            "type": "org.openldes.ldi.processors.VersionMaterialiseProcessor",
             "bundle": {
-              "group": "be.vlaanderen.informatievlaanderen.ldes.ldi.nifi",
+              "group": "org.openldes.ldi.nifi",
               "artifact": "version-materialisation-processor",
               "version": "${LDI_PROCESSORS_VERSION}"
             },
@@ -1097,9 +1097,9 @@
               "x": 128.0,
               "y": 280.0
             },
-            "type": "be.vlaanderen.informatievlaanderen.ldes.ldi.processors.GeoJsonToWktProcessor",
+            "type": "org.openldes.ldi.processors.GeoJsonToWktProcessor",
             "bundle": {
-              "group": "be.vlaanderen.informatievlaanderen.ldes.ldi.nifi",
+              "group": "org.openldes.ldi.nifi",
               "artifact": "geojson-to-wkt-processor",
               "version": "${LDI_PROCESSORS_VERSION}"
             },
@@ -1150,9 +1150,9 @@
               "x": 120.0,
               "y": 704.0
             },
-            "type": "be.vlaanderen.informatievlaanderen.ldes.ldi.processors.CreateVersionObjectProcessor",
+            "type": "org.openldes.ldi.processors.CreateVersionObjectProcessor",
             "bundle": {
-              "group": "be.vlaanderen.informatievlaanderen.ldes.ldi.nifi",
+              "group": "org.openldes.ldi.nifi",
               "artifact": "create-version-object-processor",
               "version": "${LDI_PROCESSORS_VERSION}"
             },
@@ -1243,9 +1243,9 @@
               "x": 440.0,
               "y": 32.0
             },
-            "type": "be.vlaanderen.informatievlaanderen.ldes.ldi.processors.NgsiV2ToLdProcessor",
+            "type": "org.openldes.ldi.processors.NgsiV2ToLdProcessor",
             "bundle": {
-              "group": "be.vlaanderen.informatievlaanderen.ldes.ldi.nifi",
+              "group": "org.openldes.ldi.nifi",
               "artifact": "ngsiv2-to-ld-processor",
               "version": "${LDI_PROCESSORS_VERSION}"
             },

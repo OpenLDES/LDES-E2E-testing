@@ -1,7 +1,7 @@
 services:
 
   ldes-server-simulator:
-    image: ghcr.io/informatievlaanderen/ldes-server-simulator:${LDES_SERVER_SIMULATOR_TAG:-latest}
+    image: ghcr.io/openldes/ldes-server-simulator:${LDES_SERVER_SIMULATOR_TAG:-latest}
     container_name: ${USECASE_NAME:-discover-ldes-structure}_ldes-server-simulator
     environment:
       - BASEURL=http://ldes-server-simulator
@@ -11,7 +11,7 @@ services:
       - ldes
 
   ldes-discoverer:
-    image: ghcr.io/informatievlaanderen/ldes-discoverer:${LDES_DISCOVERER:-latest}
+    image: ghcr.io/openldes/ldes-discoverer:${LDES_DISCOVERER:-latest}
     container_name: ${USECASE_NAME:-discover-ldes-structure}_ldes-discoverer
     command:
       - "--url=http://ldes-server-simulator/ldes/observations"

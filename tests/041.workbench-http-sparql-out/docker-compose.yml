@@ -3,7 +3,7 @@ services:
 
   virtuoso:
     container_name: ${USECASE_NAME:-http-sparql-out}_virtuoso
-    image: redpencil/virtuoso:${redpencil_virtuoso_TAG:-1.2.0-rc.1}
+    image: redpencil/virtuoso:${redpencil_virtuoso_TAG:-1.4.0}
     environment:
       - SPARQL_UPDATE=true
       - DBA_PASSWORD=changeme
@@ -14,7 +14,7 @@ services:
 
 
   ldio-workbench:
-    image: ghcr.io/informatievlaanderen/ldi-orchestrator:${LDI_ORCHESTRATOR_TAG:-latest}
+    image: ghcr.io/openldes/ldi-orchestrator:${LDI_ORCHESTRATOR_TAG:-latest}
     container_name: ${USECASE_NAME:-http-sparql-out}_ldio-workbench
     networks:
       - ldes

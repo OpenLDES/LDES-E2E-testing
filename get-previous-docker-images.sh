@@ -1,20 +1,19 @@
 #!/bin/sh
 
 # deliverables
-docker pull ghcr.io/informatievlaanderen/ldi-orchestrator:20230704080159
-docker pull ghcr.io/informatievlaanderen/ldes-server:20230703153349
+docker pull ghcr.io/openldes/ldi-orchestrator:latest
+docker pull ghcr.io/openldes/ldesserver:latest
 
 # historical deliverables (for upgrade tests)
-docker pull ghcr.io/informatievlaanderen/ldes-workbench-nifi:20240405122246
-docker pull ghcr.io/informatievlaanderen/ldi-orchestrator:20230324T175226
-docker pull ghcr.io/informatievlaanderen/ldes-server:20230405T0843
-docker pull ghcr.io/informatievlaanderen/ldes-server:20230802075556
+docker pull docker.io/openldes/ldi-workbench-nifi:latest
+docker pull docker.io/openldes/ldi-orchestrator:3.0.0
+docker pull docker.io/openldes/ldes-server:4.0.0
 
 # support
-docker pull ghcr.io/informatievlaanderen/ldes-server-simulator:20230502T1216
-docker pull ghcr.io/informatievlaanderen/mongodb-rest-api:20230629T1832
-docker pull ghcr.io/informatievlaanderen/test-message-generator:20230502T1217
-docker pull ghcr.io/informatievlaanderen/test-message-sink:20230502T1216
+docker pull ghcr.io/openldes/ldes-server-simulator:latest
+docker pull ghcr.io/openldes/mongodb-rest-api:latest
+docker pull ghcr.io/openldes/test-message-generator:latest
+docker pull ghcr.io/openldes/test-message-sink:latest
 
 # external
 docker pull ghcr.io/julianrojas87/gtfs2ldes-js:20230306T2329

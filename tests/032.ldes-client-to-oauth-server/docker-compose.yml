@@ -7,7 +7,7 @@ services:
 
   test-message-generator:
     container_name: ldes-oauth-client_test-message-generator
-    image: ghcr.io/informatievlaanderen/test-message-generator:${TEST_MESSAGE_GENERATOR_TAG:-latest}
+    image: ghcr.io/openldes/test-message-generator:${TEST_MESSAGE_GENERATOR_TAG:-latest}
     environment:
       - TARGETURL=http://ldio-server-seeder/seed-server
       - SILENT=false
@@ -25,7 +25,7 @@ services:
   # TODO: remove seeder, seed server directly and create versions in the server
   ldio-server-seeder:
     container_name: ldes-oauth-client_ldio-server-seeder
-    image: ${LDI_ORCHESTRATOR:-ghcr.io/informatievlaanderen/ldi-orchestrator}:${LDI_ORCHESTRATOR_TAG:-latest}
+    image: ${LDI_ORCHESTRATOR:-ghcr.io/openldes/ldi-orchestrator}:${LDI_ORCHESTRATOR_TAG:-latest}
     environment:
       - SERVER_PORT=80
     volumes:
@@ -38,7 +38,7 @@ services:
 
   ldes-server:
     container_name: ldes-oauth-client_ldes-server
-    image: ${LDES_SERVER:-ghcr.io/informatievlaanderen/ldes-server}:${LDES_SERVER_TAG:-latest}
+    image: ${LDES_SERVER:-ghcr.io/openldes/ldesserver}:${LDES_SERVER_TAG:-latest}
     environment:
       - SPRING_TASK_SCHEDULING_POOL_SIZE=5
       - LDESSERVER_FRAGMENTATIONCRON=${LDES_SERVER_FRAGMENTATION_CRON:-*/5 * * * * *}
@@ -69,7 +69,7 @@ services:
 
   ldes-postgres:
     container_name: ldes-oauth-client_ldes-postgres
-    image: postgres:14-alpine
+    image: postgres:19-alpine
     ports:
       - 5432:5432
     environment:
@@ -96,13 +96,17 @@ services:
       - PGRST_DB_ANON_ROLE=${POSTGRES_USER}
       - PGRST_OPENAPI_SERVER_PROXY_URI=http://localhost:9018
     depends_on:
-      - ldes-postgres
+      ldes-postgres:
+        condition: service_healthy
+      # the schema cache is loaded at startup, so wait until the server has created the database tables
+      ldes-server:
+        condition: service_healthy
     networks:
       - ldes
 
 
   mock-oauth2-server:
-    image: ghcr.io/navikt/mock-oauth2-server:1.0.0
+    image: ghcr.io/navikt/mock-oauth2-server:8.1.0
     container_name: ldes-oauth-client_mock-oauth2-server
     environment:
       - BASEURL=http://mock-oauth2-server
@@ -131,7 +135,7 @@ services:
 
 
   ldio-workbench:
-    image: ${LDI_ORCHESTRATOR:-ghcr.io/informatievlaanderen/ldi-orchestrator}:${LDI_ORCHESTRATOR_TAG:-latest}
+    image: ${LDI_ORCHESTRATOR:-ghcr.io/openldes/ldi-orchestrator}:${LDI_ORCHESTRATOR_TAG:-latest}
     container_name: ldes-oauth-client_ldio-workbench
     volumes:
       - ./workbench/config.yml:/ldio/config/application.yml:ro
@@ -156,7 +160,7 @@ services:
 
   test-message-sink:
     container_name: ldes-oauth-client_test-message-sink
-    image: ghcr.io/informatievlaanderen/test-message-sink:${TEST_MESSAGE_SINK_TAG:-latest}
+    image: ghcr.io/openldes/test-message-sink:${TEST_MESSAGE_SINK_TAG:-latest}
     environment:
       - SILENT=false
       - MEMORY=false

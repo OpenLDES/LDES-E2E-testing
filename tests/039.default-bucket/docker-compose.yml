@@ -2,7 +2,7 @@
 services:
 
   ldes-server:
-    image: ghcr.io/informatievlaanderen/ldes-server:${LDES_SERVER_TAG:-latest}
+    image: ghcr.io/openldes/ldesserver:${LDES_SERVER_TAG:-latest}
     container_name: ldes-server
     environment:
       - SPRING_TASK_SCHEDULING_POOL_SIZE=5
@@ -32,7 +32,7 @@ services:
 
 
   test-message-sink:
-    image: ghcr.io/informatievlaanderen/test-message-sink:${TEST_MESSAGE_SINK_TAG:-latest}
+    image: ghcr.io/openldes/test-message-sink:${TEST_MESSAGE_SINK_TAG:-latest}
     container_name: test-message-sink
     environment:
       - SILENT=false
@@ -48,7 +48,7 @@ services:
 
   ldio-workbench:
     container_name: ldio-workbench
-    image: ${LDI_ORCHESTRATOR:-ghcr.io/informatievlaanderen/ldi-orchestrator}:${LDI_ORCHESTRATOR_TAG:-latest}
+    image: ${LDI_ORCHESTRATOR:-ghcr.io/openldes/ldi-orchestrator}:${LDI_ORCHESTRATOR_TAG:-latest}
     volumes:
       - ./ldio-workflow.config.yml:/ldio/application.yml:ro
     environment:
@@ -78,7 +78,7 @@ services:
 
   ldes-postgres:
     container_name: ldes-postgres
-    image: postgres:14-alpine
+    image: postgres:19-alpine
     ports:
       - "5432:5432"
     environment:
@@ -104,7 +104,11 @@ services:
       - PGRST_DB_ANON_ROLE=${POSTGRES_USER}
       - PGRST_OPENAPI_SERVER_PROXY_URI=http://localhost:9018
     depends_on:
-      - ldes-postgres
+      ldes-postgres:
+        condition: service_healthy
+      # the schema cache is loaded at startup, so wait until the server has created the database tables
+      ldes-server:
+        condition: service_healthy
     networks:
       - ldes
 

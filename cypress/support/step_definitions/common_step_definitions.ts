@@ -7,7 +7,7 @@ import { PostgresRestApi } from "../services/postgres-rest-api";
 
 let testContext: any;
 
-export const dockerCompose = new DockerCompose(Cypress.env('userEnvironment'));
+export const dockerCompose = new DockerCompose(Cypress.expose('userEnvironment'));
 
 export function testPartialPath() {
     return testContext && testContext.testPartialPath;
@@ -56,7 +56,7 @@ Given('I have setup context {string}', (testPartialPath: string) => {
 })
 
 Given('I have seeded and aliased the {string} simulator data set', (dataSet: string) => {
-    simulator.seed(Cypress.env(dataSet));
+    simulator.seed(Cypress.expose(dataSet));
     return simulator.postAlias(`${testContext.testPartialPath}/simulator/create-alias.json`);
 })
 
@@ -177,7 +177,7 @@ Given('context {string} is started', (testPartialPath: string) => {
 
 Given('I have aliased the {string} simulator data set', (dataSet: string) => {
     simulator.waitAvailable();
-    simulator.seed(Cypress.env(dataSet));
+    simulator.seed(Cypress.expose(dataSet));
     simulator.postAlias(`${testContext.testPartialPath}/data/create-alias.json`);
 })
 

@@ -1,14 +1,14 @@
 mongock:
   migration-scan-package:
-    - be.vlaanderen.informatievlaanderen.ldes.server.infra.mongo.mongock.changeset1
-    - be.vlaanderen.informatievlaanderen.ldes.server.infra.mongo.mongock.changeset2
-    - be.vlaanderen.informatievlaanderen.ldes.server.infra.mongo.mongock.changeset3
-    - be.vlaanderen.informatievlaanderen.ldes.server.infra.mongo.mongock.changeset4
-    - be.vlaanderen.informatievlaanderen.ldes.server.infra.mongo.mongock.changeset5
-    - be.vlaanderen.informatievlaanderen.ldes.server.infra.mongo.mongock.changeset6
-    - be.vlaanderen.informatievlaanderen.ldes.server.infra.mongo.mongock.changeset7
-    - be.vlaanderen.informatievlaanderen.ldes.server.infra.mongo.mongock.changeset8
-    - be.vlaanderen.informatievlaanderen.ldes.server.infra.mongo.mongock.changeset9
+    - be.vlaanderen.OpenLDES.ldes.server.infra.mongo.mongock.changeset1
+    - be.vlaanderen.OpenLDES.ldes.server.infra.mongo.mongock.changeset2
+    - be.vlaanderen.OpenLDES.ldes.server.infra.mongo.mongock.changeset3
+    - be.vlaanderen.OpenLDES.ldes.server.infra.mongo.mongock.changeset4
+    - be.vlaanderen.OpenLDES.ldes.server.infra.mongo.mongock.changeset5
+    - be.vlaanderen.OpenLDES.ldes.server.infra.mongo.mongock.changeset6
+    - be.vlaanderen.OpenLDES.ldes.server.infra.mongo.mongock.changeset7
+    - be.vlaanderen.OpenLDES.ldes.server.infra.mongo.mongock.changeset8
+    - be.vlaanderen.OpenLDES.ldes.server.infra.mongo.mongock.changeset9
     
 springdoc:
   swagger-ui:
@@ -32,7 +32,7 @@ spring:
           - file:/tmp/static
 
 # V0 config used for migration to V1 database centered config
-# This is only needed for be.vlaanderen.informatievlaanderen.ldes.server.infra.mongo.mongock.changeset7
+# This is only needed for be.vlaanderen.OpenLDES.ldes.server.infra.mongo.mongock.changeset7
 # If this changeset has run or does not need to run, the below config can be removed.
 collections:
   - host-name: "http://localhost:8080"
