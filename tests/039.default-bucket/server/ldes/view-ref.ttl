@@ -8,7 +8,7 @@
   tree:viewDescription [
     tree:fragmentationStrategy ([
                                         a tree:ReferenceFragmentation ;
-                                        tree:fragmentationPath "<http://purl.org/dc/elements/1.1/creator>" ;
+                                        tree:fragmentationPath <http://purl.org/dc/elements/1.1/creator> ;
                                         tree:fragmentationKey "version" ;
                                     ]) ;
     tree:pageSize "10"^^<http://www.w3.org/2001/XMLSchema#int> ;

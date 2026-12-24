@@ -1,7 +1,7 @@
 @workbench @upgrading
 Feature: LDES Workbench Upgrading
 
-  @iow
+  @test-026 @iow
   Scenario: 026: Upgrade LDES LDIO Workbench
     Given context 'tests/026.ldio-workbench-upgrade' is started
     And the LDES server is available and configured

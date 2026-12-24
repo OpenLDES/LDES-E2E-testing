@@ -1,5 +1,5 @@
 @client @security @connectors
-Feature: VSDS Dataspace Connectors
+Feature: OpenLDES Dataspace Connectors
 
   @test-034 @basic-connector-flow
   Scenario: 034: LDES Client Can Consume Connector Protected Server Using LDIO Workbench

@@ -6,7 +6,7 @@ networks:
 services:
 
   ldes-server-simulator:
-    image: ghcr.io/informatievlaanderen/ldes-server-simulator:${LDES_SERVER_SIMULATOR_TAG:-latest}
+    image: ghcr.io/openldes/ldes-server-simulator:${LDES_SERVER_SIMULATOR_TAG:-latest}
     container_name: persisted-state_ldes-server-simulator
     environment:
       - BASEURL=http://ldes-server-simulator
@@ -23,7 +23,7 @@ services:
 
 
   ldio-workbench:
-    image: ${LDI_ORCHESTRATOR:-ghcr.io/informatievlaanderen/ldi-orchestrator}:${LDI_ORCHESTRATOR_TAG:-latest}
+    image: ${LDI_ORCHESTRATOR:-ghcr.io/openldes/ldi-orchestrator}:${LDI_ORCHESTRATOR_TAG:-latest}
     container_name: persisted-state_ldio-workbench
     volumes:
       - ./workbench/config.yml:/ldio/application.yml:ro
@@ -45,7 +45,7 @@ services:
 
 
   test-message-sink:
-    image: ghcr.io/informatievlaanderen/test-message-sink:${TEST_MESSAGE_SINK_TAG:-latest}
+    image: ghcr.io/openldes/test-message-sink:${TEST_MESSAGE_SINK_TAG:-latest}
     container_name: persisted-state_test-message-sink
     environment:
       - MEMORY=true

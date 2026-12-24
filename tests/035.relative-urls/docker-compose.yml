@@ -2,7 +2,7 @@
 services:
 
   ldes-server:
-    image: ghcr.io/informatievlaanderen/ldes-server:${LDES_SERVER_TAG:-latest}
+    image: ghcr.io/openldes/ldesserver:${LDES_SERVER_TAG:-latest}
     container_name: ldes-server
     environment:
       - SPRING_TASK_SCHEDULING_POOL_SIZE=5
@@ -34,7 +34,7 @@ services:
 
   ldio-workbench:
     container_name: ldio-workbench
-    image: ${LDI_ORCHESTRATOR:-ghcr.io/informatievlaanderen/ldi-orchestrator}:${LDI_ORCHESTRATOR_TAG:-latest}
+    image: ${LDI_ORCHESTRATOR:-ghcr.io/openldes/ldi-orchestrator}:${LDI_ORCHESTRATOR_TAG:-latest}
     volumes:
       - ./ldio-workflow.config.yml:/ldio/application.yml:ro
     environment:
@@ -55,7 +55,7 @@ services:
       - delay-started
 
   test-message-sink:
-    image: ghcr.io/informatievlaanderen/test-message-sink:${TEST_MESSAGE_SINK_TAG:-latest}
+    image: ghcr.io/openldes/test-message-sink:${TEST_MESSAGE_SINK_TAG:-latest}
     container_name: ${USECASE_NAME:-relative-url}_test-message-sink
     environment:
       - SILENT=false
@@ -79,7 +79,7 @@ services:
 
   ldes-postgres:
     container_name: ldes-postgres
-    image: postgres:14-alpine
+    image: postgres:19-alpine
     ports:
       - "5432:5432"
     environment:

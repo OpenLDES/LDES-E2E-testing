@@ -18,5 +18,5 @@ orchestrator:
 logging:
   level:
     root: WARN
-    be.vlaanderen.informatievlaanderen.ldes.ldio.Application: INFO
-    be.vlaanderen.informatievlaanderen.ldes.ldio.LdioHttpOut: DEBUG
+    org.openldes.ldio.Application: INFO
+    org.openldes.ldio.LdioHttpOut: DEBUG

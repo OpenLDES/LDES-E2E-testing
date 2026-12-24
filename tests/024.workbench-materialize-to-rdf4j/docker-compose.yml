@@ -2,14 +2,14 @@
 services:
   rdf4j-server:
     container_name: ${USECASE_NAME:-rdf4j-repo}_server
-    image: eclipse/rdf4j-workbench:${eclipse_server_TAG:-4.3.4}
+    image: eclipse/rdf4j-workbench:${eclipse_server_TAG:-6.1.0-tomcat}
     networks:
       - ldes
     ports:
       - 8080:8080
 
   ldio-workbench:
-    image: ghcr.io/informatievlaanderen/ldi-orchestrator:${LDI_ORCHESTRATOR_TAG:-latest}
+    image: ghcr.io/openldes/ldi-orchestrator:${LDI_ORCHESTRATOR_TAG:-latest}
     container_name: ${USECASE_NAME:-rdf4j-repo}_ldio-workbench
     environment:
       - SPRING_CONFIG_NAME=application

@@ -3,7 +3,7 @@ services:
 
   test-message-generator:
     container_name: ${USECASE_NAME:-upgrade-server}_test-message-generator
-    image: ghcr.io/informatievlaanderen/test-message-generator:${TEST_MESSAGE_GENERATOR_TAG:-latest}
+    image: ghcr.io/openldes/test-message-generator:${TEST_MESSAGE_GENERATOR_TAG:-latest}
     environment:
       - TARGETURL=http://ldio-workbench:8080/ngsi-device
       - SILENT=${JSON_DATA_GENERATOR_SILENT:-false}
@@ -18,7 +18,7 @@ services:
       - delay-started
 
   ldio-workbench:
-    image: ${LDI_ORCHESTRATOR:-ghcr.io/informatievlaanderen/ldi-orchestrator}:${LDI_ORCHESTRATOR_TAG:-latest}
+    image: ${LDI_ORCHESTRATOR:-ghcr.io/openldes/ldi-orchestrator}:${LDI_ORCHESTRATOR_TAG:-latest}
     container_name: ${USECASE_NAME:-upgrade-server}_ldio-workbench
     environment:
       - SPRING_CONFIG_NAME=application
@@ -46,7 +46,7 @@ services:
     # NOTE: because the old server 20221107t0923 did not yet support MacOS,
     #       we need to use the version 20230405T0843 which is based on the
     #       20221107t0923 code base but adds a docker image for ARM64.
-    image: ghcr.io/informatievlaanderen/ldes-server:${LDES_OLD_SERVER_TAG:-20230405T0843}
+    image: docker.io/openldes/ldes-server:${LDES_OLD_SERVER_TAG:-4.0.0}
     environment:
       - MANAGEMENT_TRACING_ENABLED=False
       - SIS_DATA=/tmp
@@ -73,7 +73,7 @@ services:
 
   new-ldes-server:
     container_name: ${USECASE_NAME:-upgrade-server-using-ldio}_new-ldes-server
-    image: ${LDES_SERVER:-ghcr.io/informatievlaanderen/ldes-server}:${LDES_SERVER_TAG:-20230802075556}
+    image: ${LDES_SERVER:-ghcr.io/openldes/ldesserver}:${LDES_SERVER_TAG:-latest}
     environment:
       - SIS_DATA=/tmp
     volumes:
@@ -92,7 +92,7 @@ services:
 
   mongodb-rest-api:
     container_name: ${USECASE_NAME:-upgrade-server}_mongodb-rest-api
-    image: ghcr.io/informatievlaanderen/mongodb-rest-api:${MONGODB_REST_API_TAG:-latest}
+    image: ghcr.io/openldes/mongodb-rest-api:${MONGODB_REST_API_TAG:-latest}
     environment:
       - SILENT=false
       - CONNECTION_URI=mongodb://ldes-mongodb:27017

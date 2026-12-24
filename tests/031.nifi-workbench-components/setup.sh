@@ -2,23 +2,17 @@
 CWD=$(dirname -- "$( readlink -f -- "${BASH_SOURCE:-$0}"; )")
 
 # find latest LDI NiFi processors version
-LDI_PROCESSORS_GROUPID=be.vlaanderen.informatievlaanderen.ldes.ldi.nifi
+LDI_PROCESSORS_GROUPPATH=org/openldes/ldi/nifi
 LDI_PROCESSORS_ARTIFACT=ldi-processors-bundle
-LDI_REPOSITORY_SERVICES=https://s01.oss.sonatype.org/service/local
-LDI_REPOSITORY_METASEARCH=${LDI_REPOSITORY_SERVICES}/lucene/search
-LDI_PROCESSORS_METADATA=$(curl -s "${LDI_REPOSITORY_METASEARCH}?g=${LDI_PROCESSORS_GROUPID}&a=${LDI_PROCESSORS_ARTIFACT}" -H "accept: application/json")
+LDI_REPOSITORY_BASE=https://central.sonatype.com/repository/maven-snapshots
+LDI_PROCESSORS_BASE=${LDI_REPOSITORY_BASE}/${LDI_PROCESSORS_GROUPPATH}/${LDI_PROCESSORS_ARTIFACT}
 
 # export version for envsubst below
-export LDI_PROCESSORS_VERSION=$(echo $LDI_PROCESSORS_METADATA | jq '.data[0].latestSnapshot' | tr -d '"')
+export LDI_PROCESSORS_VERSION=$(curl -s "${LDI_PROCESSORS_BASE}/maven-metadata.xml" | sed -n 's:.*<latest>\(.*\)</latest>.*:\1:p')
 
-# find LDI NiFi processors bundle download location
-LDI_REPOSITORY_PATHSEARCH=${LDI_REPOSITORY_SERVICES}/artifact/maven/resolve
-LDI_PROCESSORS_PATHDATA=$(curl -s "${LDI_REPOSITORY_PATHSEARCH}?r=snapshots&g=${LDI_PROCESSORS_GROUPID}&a=${LDI_PROCESSORS_ARTIFACT}&v=${LDI_PROCESSORS_VERSION}&c=nar-bundle&e=jar&isLocal=true" -H "accept: application/json")
-LDI_PROCESSORS_PARTIALPATH=$(echo $LDI_PROCESSORS_PATHDATA | jq '.data.repositoryPath' | tr -d '"')
-LDI_REPOSITORY_BASE=$(echo $LDI_PROCESSORS_METADATA | jq '.repoDetails[0].repositoryURL' | tr -d '"')
-LDI_PROCESSORS_SNAPSHOT_URL="${LDI_REPOSITORY_BASE}/content${LDI_PROCESSORS_PARTIALPATH}?describe=info&isLocal=true"
-LDI_PROCESSORS_SNAPSHOT_INFO=$(curl -s "$LDI_PROCESSORS_SNAPSHOT_URL" -H "accept: application/json")
-LDI_PROCESSORS_BUNDLE_URI=$(echo $LDI_PROCESSORS_SNAPSHOT_INFO | jq '.data.repositories[0].artifactUrl' | tr -d '"')
+# find LDI NiFi processors bundle download location (latest timestamped snapshot of the nar-bundle)
+LDI_PROCESSORS_SNAPSHOT=$(curl -s "${LDI_PROCESSORS_BASE}/${LDI_PROCESSORS_VERSION}/maven-metadata.xml" | tr -d ' \n' | grep -o '<classifier>nar-bundle</classifier><extension>jar</extension><value>[^<]*' | sed 's:.*<value>::')
+LDI_PROCESSORS_BUNDLE_URI=${LDI_PROCESSORS_BASE}/${LDI_PROCESSORS_VERSION}/${LDI_PROCESSORS_ARTIFACT}-${LDI_PROCESSORS_SNAPSHOT}-nar-bundle.jar
 
 # download and unpack the NAR files
 LDI_PROCESSORS_BUNDLE_ARCHIVE=$CWD/temp/ldi-processors-bundle.jar
