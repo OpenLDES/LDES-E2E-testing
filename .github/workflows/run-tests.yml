@@ -19,9 +19,8 @@ jobs:
           - "@test-017"
           - "@test-018"
           - "@test-019 and @consumption and @cacheability"
-          # - Disabled due to flakiness
-          #          - "@test-019 and @consumption and @compression"
-          #          - "@test-019 and @consumption and @caching"
+          - "@test-019 and @consumption and @compression"
+          - "@test-019 and @consumption and @caching"
           - "@test-020"
           - "@test-024"
           - "@test-026"

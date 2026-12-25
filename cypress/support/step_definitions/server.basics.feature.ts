@@ -2,8 +2,9 @@
 
 import { Given, When, Then } from "@badeball/cypress-cucumber-preprocessor";
 import { Fragment } from '../ldes';
-import { server, waitForFragment, obtainRootFragment, byPage, obtainViewWithDefaultFragment, createAndStartService } from "./common_step_definitions";
+import { server, protectedServer, waitForFragment, obtainRootFragment, byPage, obtainViewWithDefaultFragment, createAndStartService } from "./common_step_definitions";
 import {Gtfs2Ldes} from "../services/gtfs2ldes";
+import { timeouts } from "../common";
 
 let ldesResponse: Cypress.Response<any>;
 let viewResponse: Cypress.Response<any>;
@@ -18,6 +19,15 @@ const parkAndRideLdes = 'occupancy';
 Given('I configure the GTFS2LDES service in context {string}', (path: string) => {
     const cmd = `cp ${path}/config/gtfs2ldes.config.json ${path}/gtfs/config.json && chmod 0777 ${path}/gtfs/config.json`
     return cy.log(cmd).exec(cmd);
+})
+
+Given('the view is available on the protected LDES server', () => {
+    // the server creates the root node of a view asynchronously, so a request immediately after configuring
+    // the view can return a 404: wait for it on the server itself to prevent the proxy from receiving (and caching) it
+    return cy.waitUntil(() =>
+        cy.request({ url: `${protectedServer.baseUrl}/${parkAndRideLdes}/${byPage}`, failOnStatusCode: false })
+            .then(response => response.status === 200),
+        { timeout: timeouts.fastAction, interval: timeouts.fastCheck, errorMsg: `Timed out waiting for view '${parkAndRideLdes}/${byPage}' to be available` });
 })
 
 // When
