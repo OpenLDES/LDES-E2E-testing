@@ -25,6 +25,7 @@ Feature: LDES Server Basic Functionality
   Scenario: 019: Verify Nginx Compression Setup
     Given context 'tests/019.server-supports-cacheability' is started
     And the protected LDES server is available and configured
+    And the view is available on the protected LDES server
     When I request the view compressed
     Then I receive a zip file containing my view
 
@@ -32,6 +33,7 @@ Feature: LDES Server Basic Functionality
   Scenario: 019: Verify Nginx Caching Responses
     Given context 'tests/019.server-supports-cacheability' is started
     And the protected LDES server is available and configured
+    And the view is available on the protected LDES server
     When I request the LDES view
     Then the LDES view is not yet cached
     When I request the LDES view
